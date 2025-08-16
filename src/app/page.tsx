@@ -11,6 +11,7 @@ import { HardHat, Building2, Wrench, Users, Handshake, BadgeCheck, CheckCircle }
 import { ContactForm } from "@/components/contact-form";
 import { FeedbackForm } from "@/components/feedback-form";
 import { ParticleBackground } from "@/components/particle-background";
+import companyLogo from "@/../public/logo.png";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
   <h2 className="text-4xl md:text-5xl font-bold text-center mb-12">
@@ -89,16 +90,14 @@ export default function Home() {
           animate="visible"
         >
           <div className="container mx-auto flex flex-col md:flex-row items-center justify-center gap-8">
-            <motion.div variants={itemVariants} className="flex justify-center md:justify-start w-full md:w-1/2">
-              <Image
-                src="/log.png"
-                alt="Company Logo"
-                width={600}   
-                height={600}  
-                className="w-[300px] h-[300px] md:w-[500px] md:h-[500px]"
-                priority
-              />
-            </motion.div>
+          <motion.div variants={itemVariants} className="flex-shrink-0">
+    <Image
+      src={companyLogo}
+      alt="Company Logo"
+      className="w-[300px] h-[300px] md:w-[400px] md:h-[400px] ml-6"
+      priority
+    />
+  </motion.div>
 
             <motion.div variants={itemVariants} className="text-center md:text-left md:w-1/2">
               <p className="mt-4 max-w-xl text-lg md:text-xl text-foreground/80">
