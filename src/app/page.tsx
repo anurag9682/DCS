@@ -114,19 +114,36 @@ export default function Home() {
           </div>
         </motion.section>
 
+        {/* Vision & Mission Section */}
+        <motion.section id="vision-mission" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+          <SectionTitle>Vision & Mission</SectionTitle>
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <motion.div variants={itemVariants}>
+              <Card className="h-full bg-card/50 backdrop-blur-sm card-glow">
+                <CardHeader><CardTitle>Our Vision</CardTitle></CardHeader>
+                <CardContent>
+                  <p className="text-foreground/80">To be the leading provider of integrated services, recognized for our commitment to excellence, innovation, and client success. We aim to set new industry benchmarks and be the partner of choice for businesses seeking reliable and efficient solutions.</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+            <motion.div variants={itemVariants}>
+              <Card className="h-full bg-card/50 backdrop-blur-sm card-glow">
+                <CardHeader><CardTitle>Our Mission</CardTitle></CardHeader>
+                <CardContent>
+                  <p className="text-foreground/80">To deliver top-tier services that drive success and foster long-term partnerships built on trust and mutual growth. We are dedicated to providing exceptional value and exceeding client expectations in every project we undertake.</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </motion.section>
+
         {/* About Section */}
         <motion.section id="about" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <SectionTitle>About Us</SectionTitle>
           <p className="text-center max-w-4xl mx-auto mb-16 text-lg text-foreground/80">
             Welcome to DCS (DEE CONTROL SERVICES)! We specialize in providing comprehensive service solutions to clients across industries. Our mission is to empower excellence through our range of services, ensuring client satisfaction and exceeding industry standards.
           </p>
-          <div className="grid md:grid-cols-3 gap-8">
-            <motion.div variants={itemVariants}>
-              <Card className="h-full bg-card/50 backdrop-blur-sm card-glow">
-                <CardHeader><CardTitle>Our Mission</CardTitle></CardHeader>
-                <CardContent>To deliver top-tier services that drive success and foster long-term partnerships built on trust and mutual growth.</CardContent>
-              </Card>
-            </motion.div>
+          <div className="grid md:grid-cols-2 gap-8">
             <motion.div variants={itemVariants}>
               <Card className="h-full bg-card/50 backdrop-blur-sm card-glow">
                 <CardHeader><CardTitle>Our Values</CardTitle></CardHeader>
