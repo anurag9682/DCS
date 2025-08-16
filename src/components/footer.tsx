@@ -8,7 +8,7 @@ export function Footer() {
         <div className="flex justify-center mb-4">
           <Image src="/log.png" alt="DCS Logo" width={100} height={48} className="h-12 w-auto" />
         </div>
-        <p>&copy; {currentYear} DCS - DEE CONTROL SERVICES. All Rights Reserved.</p>
+        <p>Copyright &copy; {currentYear} DCS - DEE CONTROL SERVICES. All Rights Reserved.</p>
         <p className="text-sm mt-2">
           Designed & Developed with Excellence
         </p>
