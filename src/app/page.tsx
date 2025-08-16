@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
@@ -78,31 +77,38 @@ export default function Home() {
       <main className="relative z-10">
         <motion.section 
           id="home" 
-          className="min-h-screen flex flex-col items-center justify-center text-center p-4"
+          className="min-h-screen flex flex-col items-center justify-center p-4"
           variants={sectionVariants}
           initial="hidden"
           animate="visible"
         >
-          <motion.div variants={itemVariants}>
-            <Logo className="w-64 h-auto md:w-96" />
-          </motion.div>
-          <motion.p 
-            className="mt-4 max-w-3xl text-lg md:text-xl text-foreground/80"
-            variants={itemVariants}
-          >
-            Empowering Excellence: Your Trusted Partner for Manpower Solutions, Collaborative Ventures, and Construction Expertise
-          </motion.p>
-          <motion.div 
-            className="mt-8 flex flex-col sm:flex-row gap-4"
-            variants={itemVariants}
-          >
-            <Button asChild size="lg" className="btn-glow bg-primary/90 hover:bg-primary">
-              <a href="#services">Explore Our Services</a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="btn-glow border-primary text-primary hover:bg-primary/10 hover:text-primary">
-              <a href="#contact">Contact Us</a>
-            </Button>
-          </motion.div>
+          <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+            <motion.div variants={itemVariants} className="flex-shrink-0 md:w-1/2">
+              <Image
+                src="/log.png"
+                alt="Company Logo"
+                width={400}
+                height={400}
+                className="w-64 h-auto md:w-96 mx-auto md:mx-0"
+                priority
+              />
+            </motion.div>
+            <motion.div variants={itemVariants} className="text-center md:text-left md:w-1/2">
+              <p className="mt-4 max-w-xl text-lg md:text-xl text-foreground/80">
+                Empowering Excellence: Your Trusted Partner for Manpower Solutions, Collaborative Ventures, and Construction Expertise
+              </p>
+              <div 
+                className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+              >
+                <Button asChild size="lg" className="btn-glow bg-primary/90 hover:bg-primary">
+                  <a href="#services">Explore Our Services</a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="btn-glow border-primary text-primary hover:bg-primary/10 hover:text-primary">
+                  <a href="#contact">Contact Us</a>
+                </Button>
+              </div>
+            </motion.div>
+          </div>
         </motion.section>
 
         <motion.section id="about" className="min-h-screen py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
