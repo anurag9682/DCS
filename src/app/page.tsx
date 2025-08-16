@@ -280,14 +280,30 @@ export default function Home() {
         {/* Contact Section */}
         <motion.section id="contact" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <SectionTitle>Get In Touch</SectionTitle>
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <motion.div variants={itemVariants}>
-              <h3 className="text-2xl font-bold mb-4">Contact Information</h3>
-              <p className="mb-4 text-foreground/80">Have a project in mind or need a reliable partner for your manpower needs? Contact us today to discuss how we can help you achieve your goals.</p>
-              <div className="space-y-4">
-                 <p><strong>Email:</strong> info@dcs.com</p>
-                 <p><strong>Phone:</strong> +123 456 7890</p>
-                 <p><strong>Address:</strong> 123 Construction Ave, Industry City</p>
+          <div className="grid md:grid-cols-2 gap-16 items-start">
+            <motion.div variants={itemVariants} className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold mb-4">Contact Information</h3>
+                <p className="mb-4 text-foreground/80">Have a project in mind or need a reliable partner for your manpower needs? Contact us today to discuss how we can help you achieve your goals.</p>
+                <div className="space-y-4">
+                   <p><strong>Email:</strong> info@dcs.com</p>
+                   <p><strong>Phone:</strong> +123 456 7890</p>
+                   <p><strong>Address:</strong> 123 Construction Ave, Industry City</p>
+                </div>
+              </div>
+              <div>
+                 <h3 className="text-2xl font-bold mb-4">Our Location</h3>
+                 <div className="aspect-video rounded-lg overflow-hidden border border-primary/20">
+                    <iframe 
+                      src="https://maps.google.com/maps?q=26.4436762,80.2739757&hl=en&z=16&amp;output=embed" 
+                      width="100%" 
+                      height="100%" 
+                      style={{ border: 0 }} 
+                      allowFullScreen={false} 
+                      loading="lazy" 
+                      referrerPolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                 </div>
               </div>
             </motion.div>
             <motion.div variants={itemVariants}>
