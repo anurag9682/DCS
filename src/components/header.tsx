@@ -8,6 +8,7 @@ import Image from "next/image";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { cn } from "@/lib/utils";
+import { Logo } from "./logo";
 
 const navLinks = [
   { href: "#home", label: "Home" },
@@ -36,7 +37,7 @@ export function Header() {
       <div className="container mx-auto relative flex h-20 items-center px-4">
         {/* Logo on the left */}
         <Link href="#home" className="absolute left-4">
-          <Image src="/log.png" alt="DCS Logo" width={80} height={40} className="h-10 w-auto" />
+          <Logo className="h-10 w-auto" />
         </Link>
 
         {/* Centered navigation links */}
