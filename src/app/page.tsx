@@ -9,6 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { HardHat, Building2, Wrench, Users, Handshake, BadgeCheck, CheckCircle } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
+import { FeedbackForm } from "@/components/feedback-form";
 import { ParticleBackground } from "@/components/particle-background";
 
 const SectionTitle = ({ children }: { children: React.ReactNode }) => (
@@ -226,6 +227,16 @@ export default function Home() {
                 <CarouselPrevious />
                 <CarouselNext />
             </Carousel>
+        </motion.section>
+
+        {/* Feedback Section */}
+        <motion.section id="feedback" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+          <SectionTitle>Give us your Feedback</SectionTitle>
+          <div className="max-w-3xl mx-auto">
+            <motion.div variants={itemVariants}>
+              <FeedbackForm />
+            </motion.div>
+          </div>
         </motion.section>
 
         {/* Partners Section */}
