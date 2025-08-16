@@ -4,12 +4,12 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
   return (
     <footer className="bg-background/50 border-t border-primary/20 py-8">
-      <div className="container mx-auto px-4 text-center text-foreground/60">
+      <div className="container mx-auto px-4 text-center text-foreground/80">
         <div className="flex justify-center mb-4">
           <Image src="/log.png" alt="DCS Logo" width={100} height={48} className="h-12 w-auto" />
         </div>
         <p>Copyright &copy; {currentYear} DCS - DEE CONTROL SERVICES. All Rights Reserved.</p>
-        <p className="text-sm mt-2">
+        <p className="text-sm mt-2 text-foreground/60">
           Designed & Developed with Excellence
         </p>
       </div>
