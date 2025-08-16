@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
@@ -33,11 +33,14 @@ export function Header() {
         isScrolled ? "bg-black/80 backdrop-blur-sm shadow-lg" : "bg-transparent"
       )}
     >
-      <div className="container mx-auto flex h-20 items-center justify-between px-4">
-        <Link href="#home" className="flex items-center">
+      <div className="container mx-auto relative flex h-20 items-center px-4">
+        {/* Logo on the left */}
+        <Link href="#home" className="absolute left-4">
           <Image src="/log.png" alt="DCS Logo" width={80} height={40} className="h-10 w-auto" />
         </Link>
-        <nav className="hidden md:flex items-center gap-6">
+
+        {/* Centered navigation links */}
+        <nav className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -48,7 +51,9 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="md:hidden">
+
+        {/* Mobile menu */}
+        <div className="md:hidden ml-auto">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">

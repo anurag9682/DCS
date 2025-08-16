@@ -5,9 +5,9 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { HardHat, Building2, Wrench, Users, Handshake, BadgeCheck } from "lucide-react";
+import { HardHat, Building2, Wrench, Users, Handshake, BadgeCheck, CheckCircle } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { ParticleBackground } from "@/components/particle-background";
 
@@ -50,11 +50,11 @@ export default function Home() {
   ];
 
   const galleryImages = [
-    { src: "https://placehold.co/800x600.png", alt: "Construction site", hint: "construction site" },
-    { src: "https://placehold.co/800x600.png", alt: "Facility management", hint: "modern building" },
-    { src: "https://placehold.co/800x600.png", alt: "Renovation project", hint: "interior renovation" },
-    { src: "https://placehold.co/800x600.png", alt: "Skilled workers", hint: "factory workers" },
-    { src: "https://placehold.co/800x600.png", alt: "Business collaboration", hint: "business meeting" },
+    { src: "/gallery-1.jpg", alt: "Construction site", hint: "construction site" },
+    { src: "/gallery-2.jpg", alt: "Facility management", hint: "modern building" },
+    { src: "/gallery-3.jpg", alt: "Renovation project", hint: "interior renovation" },
+    { src: "/gallery-4.jpg", alt: "Skilled workers", hint: "factory workers" },
+    { src: "/gallery-5.jpg", alt: "Business collaboration", hint: "business meeting" },
   ];
 
   const testimonials = [
@@ -75,6 +75,7 @@ export default function Home() {
       <ParticleBackground />
       <Header />
       <main className="relative z-10">
+        {/* Hero Section */}
         <motion.section 
           id="home" 
           className="min-h-screen flex flex-col items-center justify-center p-4"
@@ -82,24 +83,23 @@ export default function Home() {
           initial="hidden"
           animate="visible"
         >
-          <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <motion.div variants={itemVariants} className="flex-shrink-0 md:w-1/2">
+          <div className="container mx-auto flex flex-col md:flex-row items-center justify-center gap-8">
+            <motion.div variants={itemVariants} className="flex justify-center md:justify-start w-full md:w-1/2">
               <Image
                 src="/log.png"
                 alt="Company Logo"
-                width={400}
-                height={400}
-                className="w-64 h-auto md:w-96 mx-auto md:mx-0"
+                width={600}   
+                height={600}  
+                className="w-[300px] h-[300px] md:w-[500px] md:h-[500px]"
                 priority
               />
             </motion.div>
+
             <motion.div variants={itemVariants} className="text-center md:text-left md:w-1/2">
               <p className="mt-4 max-w-xl text-lg md:text-xl text-foreground/80">
                 Empowering Excellence: Your Trusted Partner for Manpower Solutions, Collaborative Ventures, and Construction Expertise
               </p>
-              <div 
-                className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
-              >
+              <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button asChild size="lg" className="btn-glow bg-primary/90 hover:bg-primary">
                   <a href="#services">Explore Our Services</a>
                 </Button>
@@ -111,7 +111,8 @@ export default function Home() {
           </div>
         </motion.section>
 
-        <motion.section id="about" className="min-h-screen py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+        {/* About Section */}
+        <motion.section id="about" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <SectionTitle>About Us</SectionTitle>
           <p className="text-center max-w-4xl mx-auto mb-16 text-lg text-foreground/80">
             Welcome to DCS (DEE CONTROL SERVICES)! We specialize in providing comprehensive service solutions to clients across industries. Our mission is to empower excellence through our range of services, ensuring client satisfaction and exceeding industry standards.
@@ -142,7 +143,8 @@ export default function Home() {
           </div>
         </motion.section>
 
-        <motion.section id="services" className="min-h-screen py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+        {/* Services Section */}
+        <motion.section id="services" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <SectionTitle>Our Services</SectionTitle>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {services.map((service, i) => (
@@ -163,51 +165,28 @@ export default function Home() {
           </div>
         </motion.section>
 
-        <motion.section id="collaborations" className="min-h-screen py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          <SectionTitle>Experience & Collaborations</SectionTitle>
-          <div className="grid lg:grid-cols-2 gap-12 mb-16">
-            <motion.div variants={itemVariants} className="bg-card/50 backdrop-blur-sm p-8 rounded-lg">
-              <h3 className="text-2xl font-bold mb-4 text-primary">KPL Collaboration</h3>
-              <p className="text-foreground/80">DCS provides skilled production manpower to fulfill KPL’s production requirements.</p>
-            </motion.div>
-            <motion.div variants={itemVariants} className="bg-card/50 backdrop-blur-sm p-8 rounded-lg">
-              <h3 className="text-2xl font-bold mb-4 text-primary">VK Packwell Collaboration</h3>
-              <p className="text-foreground/80">DCS supplies skilled manpower for production operations of patented ISI mark irrigation and micro irrigation systems (Drip, Sprinkler, and Rain) with innovative technology.</p>
-            </motion.div>
-          </div>
-          <div className="flex flex-wrap justify-center items-center gap-8">
-            {partnerLogos.map((logo, i) => (
-              <motion.div key={i} variants={itemVariants}>
-                <Image src={logo.src} alt={logo.alt} width={150} height={75} data-ai-hint={logo.hint} className="grayscale hover:grayscale-0 transition-all duration-300" />
-              </motion.div>
-            ))}
-          </div>
+        {/* Why Choose Us Section */}
+        <motion.section id="why-us" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+            <SectionTitle>Why Choose Us?</SectionTitle>
+            <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+                {whyChooseUsItems.map((item, index) => (
+                    <motion.div key={index} variants={itemVariants} className="flex items-start gap-4">
+                        <CheckCircle className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
+                        <p className="text-lg text-foreground/80">{item}</p>
+                    </motion.div>
+                ))}
+            </div>
         </motion.section>
 
-        <motion.section id="why-us" className="min-h-screen py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          <SectionTitle>Why Choose Us</SectionTitle>
-          <div className="max-w-3xl mx-auto space-y-6">
-            {whyChooseUsItems.map((item, i) => (
-              <motion.div key={i} variants={itemVariants}>
-                <Card className="bg-card/50 backdrop-blur-sm card-glow">
-                  <CardContent className="p-6 flex items-center gap-4">
-                    <BadgeCheck className="w-8 h-8 text-primary shrink-0" />
-                    <p className="text-lg">{item}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
-
+        {/* Gallery Section */}
         <motion.section id="gallery" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          <SectionTitle>Projects Showcase</SectionTitle>
-          <Carousel className="w-full max-w-5xl mx-auto">
+          <SectionTitle>Our Gallery</SectionTitle>
+          <Carousel opts={{ loop: true, align: "start" }} className="w-full">
             <CarouselContent>
               {galleryImages.map((image, i) => (
                 <CarouselItem key={i} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1">
-                    <Card className="overflow-hidden bg-card/50 backdrop-blur-sm">
+                  <motion.div variants={itemVariants} className="p-1">
+                    <Card className="overflow-hidden card-glow bg-card/50 backdrop-blur-sm">
                       <CardContent className="p-0">
                         <Image
                           src={image.src}
@@ -215,11 +194,11 @@ export default function Home() {
                           width={800}
                           height={600}
                           data-ai-hint={image.hint}
-                          className="w-full h-auto object-cover aspect-video transition-transform duration-300 hover:scale-105"
+                          className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-300 hover:scale-105"
                         />
                       </CardContent>
                     </Card>
-                  </div>
+                  </motion.div>
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -227,55 +206,70 @@ export default function Home() {
             <CarouselNext />
           </Carousel>
         </motion.section>
-
-        <motion.section id="testimonials" className="py-24 px-4 bg-black/20" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          <div className="container">
-            <SectionTitle>Client Feedback</SectionTitle>
-            <Carousel opts={{ loop: true }} className="w-full max-w-3xl mx-auto">
-              <CarouselContent>
-                {testimonials.map((testimonial, i) => (
-                  <CarouselItem key={i}>
-                    <div className="p-1">
-                      <Card className="bg-card/50 backdrop-blur-sm">
-                        <CardContent className="p-8 text-center">
-                          <p className="text-xl italic mb-4">"{testimonial.quote}"</p>
-                          <p className="font-bold text-primary">- {testimonial.client}</p>
-                        </CardContent>
-                      </Card>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious />
-              <CarouselNext />
+        
+        {/* Testimonials Section */}
+        <motion.section id="testimonials" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+            <SectionTitle>What Our Clients Say</SectionTitle>
+            <Carousel opts={{ loop: true }} className="w-full max-w-4xl mx-auto">
+                <CarouselContent>
+                    {testimonials.map((testimonial, i) => (
+                        <CarouselItem key={i}>
+                            <motion.div variants={itemVariants} className="p-1 text-center">
+                                <Card className="bg-card/50 backdrop-blur-sm card-glow">
+                                    <CardContent className="p-8">
+                                        <p className="text-xl italic mb-4">"{testimonial.quote}"</p>
+                                        <p className="font-bold text-primary">- {testimonial.client}</p>
+                                    </CardContent>
+                                </Card>
+                            </motion.div>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
             </Carousel>
-          </div>
         </motion.section>
 
-        <motion.section id="contact" className="min-h-screen py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          <SectionTitle>Contact Us</SectionTitle>
-          <div className="grid lg:grid-cols-2 gap-12">
+        {/* Partners Section */}
+        <motion.section id="partners" className="py-24" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+            <SectionTitle>Our Partners</SectionTitle>
+            <div className="container mx-auto">
+                <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16">
+                    {partnerLogos.map((logo, index) => (
+                        <motion.div key={index} variants={itemVariants}>
+                            <Image
+                                src={logo.src}
+                                alt={logo.alt}
+                                width={150}
+                                height={75}
+                                data-ai-hint={logo.hint}
+                                className="w-32 h-auto object-contain grayscale hover:grayscale-0 transition-all duration-300"
+                            />
+                        </motion.div>
+                    ))}
+                </div>
+            </div>
+        </motion.section>
+
+        {/* Contact Section */}
+        <motion.section id="contact" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+          <SectionTitle>Get In Touch</SectionTitle>
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <motion.div variants={itemVariants}>
+              <h3 className="text-2xl font-bold mb-4">Contact Information</h3>
+              <p className="mb-4 text-foreground/80">Have a project in mind or need a reliable partner for your manpower needs? Contact us today to discuss how we can help you achieve your goals.</p>
+              <div className="space-y-4">
+                 <p><strong>Email:</strong> info@dcs.com</p>
+                 <p><strong>Phone:</strong> +123 456 7890</p>
+                 <p><strong>Address:</strong> 123 Construction Ave, Industry City</p>
+              </div>
+            </motion.div>
             <motion.div variants={itemVariants}>
               <ContactForm />
             </motion.div>
-            <motion.div variants={itemVariants} className="space-y-8">
-              <div>
-                <h3 className="text-2xl font-bold mb-4 text-primary">Our Details</h3>
-                <div className="space-y-2 text-lg text-foreground/80">
-                  <p><strong>Website:</strong> www.deecontrol.com</p>
-                  <p><strong>Email:</strong> deecontrol@official.com</p>
-                  <p><strong>Phone:</strong> +91-9628601111</p>
-                </div>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold mb-4 text-primary">Our Location</h3>
-                <div className="aspect-video w-full rounded-lg overflow-hidden border-2 border-primary/20">
-                  <Image src="https://placehold.co/600x400.png" alt="Map" width={600} height={400} data-ai-hint="world map" className="w-full h-full object-cover" />
-                </div>
-              </div>
-            </motion.div>
           </div>
         </motion.section>
+
       </main>
       <Footer />
     </div>
