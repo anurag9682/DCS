@@ -126,13 +126,20 @@
     width: fit-content;
     animation: marquee 60s linear infinite;
   }
+  
+  .marquee-reverse {
+    display: flex;
+    width: fit-content;
+    animation: marquee-reverse 60s linear infinite;
+  }
 
   .marquee-item {
     flex-shrink: 0;
     width: 400px;
   }
 
-  .marquee-container:hover .marquee {
+  .marquee-container:hover .marquee,
+  .marquee-container:hover .marquee-reverse {
     animation-play-state: paused;
   }
 
@@ -142,6 +149,15 @@
     }
     100% {
       transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-reverse {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
     }
   }
 }

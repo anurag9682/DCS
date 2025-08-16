@@ -64,6 +64,8 @@ export default function Home() {
     { quote: "DCS has been an invaluable partner. Their professionalism and commitment to quality are second to none.", client: "Client A" },
     { quote: "The team at DCS is incredibly skilled and reliable. They consistently exceed our expectations.", client: "Client B" },
     { quote: "A fantastic company to work with. Their tailored solutions have significantly improved our operations.", client: "Client C" },
+    { quote: "We are extremely satisfied with the manpower solutions provided by DCS. Truly a game-changer for our projects.", client: "Client D" },
+    { quote: "Their facility management services are top-notch. Efficient, professional, and always on time.", client: "Client E" },
   ];
 
   const partnerLogos = [
@@ -224,26 +226,22 @@ export default function Home() {
         </motion.section>
         
         {/* Testimonials Section */}
-        <motion.section id="testimonials" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+        <motion.section id="testimonials" className="py-24 px-4" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
             <SectionTitle>What Our Clients Say</SectionTitle>
-            <Carousel opts={{ loop: true }} className="w-full max-w-4xl mx-auto">
-                <CarouselContent>
-                    {testimonials.map((testimonial, i) => (
-                        <CarouselItem key={i}>
-                            <motion.div variants={itemVariants} className="p-1 text-center">
-                                <Card className="bg-card/50 backdrop-blur-sm card-glow">
-                                    <CardContent className="p-8">
-                                        <p className="text-xl italic mb-4">"{testimonial.quote}"</p>
-                                        <p className="font-bold text-primary">- {testimonial.client}</p>
-                                    </CardContent>
-                                </Card>
-                            </motion.div>
-                        </CarouselItem>
-                    ))}
-                </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
-            </Carousel>
+            <div className="marquee-container">
+              <div className="marquee-reverse">
+                {[...testimonials, ...testimonials].map((testimonial, i) => (
+                  <div key={i} className="marquee-item p-2 text-center">
+                    <Card className="bg-card/50 backdrop-blur-sm card-glow h-full">
+                      <CardContent className="p-8 flex flex-col justify-center items-center h-full">
+                        <p className="text-xl italic mb-4">"{testimonial.quote}"</p>
+                        <p className="font-bold text-primary">- {testimonial.client}</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                ))}
+              </div>
+            </div>
         </motion.section>
 
         {/* Feedback Section */}
