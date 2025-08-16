@@ -1,8 +1,11 @@
 "use client";
 
 import React, { useMemo } from 'react';
+import { useTheme } from 'next-themes';
 
 export function ParticleBackground() {
+  const { theme } = useTheme();
+
   const particles = useMemo(() => {
     return Array.from({ length: 100 }).map((_, i) => {
       const size = Math.random() * 3 + 1;
@@ -62,7 +65,8 @@ export function ParticleBackground() {
           height: '100vh',
           zIndex: 0,
           overflow: 'hidden',
-          background: '#000',
+          background: 'var(--background-color, #000)',
+          display: theme === 'light' ? 'none' : 'block'
         }}
       >
         {particles}

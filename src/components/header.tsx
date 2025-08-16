@@ -9,6 +9,7 @@ import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
+import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
   { href: "/#home", label: "Home" },
@@ -31,17 +32,17 @@ export function Header() {
     <header
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
-        isScrolled ? "bg-black/80 backdrop-blur-sm shadow-lg" : "bg-transparent"
+        isScrolled ? "bg-background/80 backdrop-blur-sm shadow-lg" : "bg-transparent"
       )}
     >
       <div className="container mx-auto relative flex h-20 items-center px-4">
         {/* Logo on the left */}
-        <Link href="/#home" className="absolute left-4">
+        <Link href="/#home" className="flex-shrink-0">
           <Logo className="h-10 w-auto" />
         </Link>
 
         {/* Centered navigation links */}
-        <nav className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center gap-6">
+        <nav className="hidden md:flex mx-auto items-center gap-6">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -53,32 +54,40 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Mobile menu */}
-        <div className="md:hidden ml-auto">
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="h-6 w-6" />
-                <span className="sr-only">Open menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-black/90 backdrop-blur-md">
-              <div className="flex flex-col items-center justify-center h-full">
-                <nav className="flex flex-col items-center gap-8">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="text-2xl font-medium transition-colors hover:text-primary"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-            </SheetContent>
-          </Sheet>
+        {/* Right-aligned items */}
+        <div className="flex items-center gap-2 ml-auto">
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
+
+          {/* Mobile menu */}
+          <div className="md:hidden">
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="bg-background/90 backdrop-blur-md">
+                <div className="flex flex-col items-center justify-center h-full">
+                  <nav className="flex flex-col items-center gap-8 mb-8">
+                    {navLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-2xl font-medium transition-colors hover:text-primary"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </nav>
+                   <ThemeToggle />
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </div>
     </header>

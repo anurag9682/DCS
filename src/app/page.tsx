@@ -76,7 +76,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="relative overflow-x-hidden bg-background">
       <ParticleBackground />
       <Header />
       <main className="relative z-10">

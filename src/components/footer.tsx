@@ -3,7 +3,7 @@ import Image from "next/image";
 export function Footer() {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="bg-black/50 border-t border-primary/20 py-8">
+    <footer className="bg-background/50 border-t border-primary/20 py-8">
       <div className="container mx-auto px-4 text-center text-foreground/60">
         <div className="flex justify-center mb-4">
           <Image src="/log.png" alt="DCS Logo" width={100} height={48} className="h-12 w-auto" />
