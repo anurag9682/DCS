@@ -286,16 +286,16 @@ export default function Home() {
                 <h3 className="text-2xl font-bold mb-4">Contact Information</h3>
                 <p className="mb-4 text-foreground/80">Have a project in mind or need a reliable partner for your manpower needs? Contact us today to discuss how we can help you achieve your goals.</p>
                 <div className="space-y-4">
-                   <p><strong>Email:</strong> info@dcs.com</p>
-                   <p><strong>Phone:</strong> +123 456 7890</p>
-                   <p><strong>Address:</strong> 123 Construction Ave, Industry City</p>
+                   <p><strong>Email:</strong> deecontrol@gmail.com</p>
+                   <p><strong>Phone:</strong> +91-9628611111, +91-9935834481</p>
+                   <p><strong>Address:</strong> I-805 Gujaini Kanpur 208022</p>
                 </div>
               </div>
               <div>
                  <h3 className="text-2xl font-bold mb-4">Our Location</h3>
                  <div className="aspect-video rounded-lg overflow-hidden border border-primary/20">
                     <iframe 
-                      src="https://maps.google.com/maps?q=26.4436762,80.2739757&hl=en&z=16&amp;output=embed" 
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3572.316024903333!2d80.2714006752009!3d26.44521447692795!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c475a1338048f%3A0x1e374cde4f41346e!2sDEE%20CONTROL%20SERVICES!5e0!3m2!1sen!2sin!4v1721898745508!5m2!1sen!2sin"
                       width="100%" 
                       height="100%" 
                       style={{ border: 0 }} 
