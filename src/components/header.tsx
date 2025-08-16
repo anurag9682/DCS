@@ -11,11 +11,11 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./logo";
 
 const navLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/career", label: "Career" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -36,7 +36,7 @@ export function Header() {
     >
       <div className="container mx-auto relative flex h-20 items-center px-4">
         {/* Logo on the left */}
-        <Link href="#home" className="absolute left-4">
+        <Link href="/#home" className="absolute left-4">
           <Logo className="h-10 w-auto" />
         </Link>
 
