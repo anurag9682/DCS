@@ -112,4 +112,36 @@
   .card-glow:hover {
     box-shadow: 0 0 10px hsl(var(--accent)), 0 0 20px hsl(var(--accent));
   }
+  
+  .marquee-container {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+  }
+
+  .marquee {
+    display: flex;
+    width: fit-content;
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee-item {
+    flex-shrink: 0;
+    width: 400px;
+  }
+
+  .marquee-container:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
 }

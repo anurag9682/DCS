@@ -50,11 +50,13 @@ export default function Home() {
   ];
 
   const galleryImages = [
-    { src: "/gallery-1.jpg", alt: "Construction site", hint: "construction site" },
-    { src: "/gallery-2.jpg", alt: "Facility management", hint: "modern building" },
-    { src: "/gallery-3.jpg", alt: "Renovation project", hint: "interior renovation" },
-    { src: "/gallery-4.jpg", alt: "Skilled workers", hint: "factory workers" },
-    { src: "/gallery-5.jpg", alt: "Business collaboration", hint: "business meeting" },
+    { src: "https://placehold.co/800x600.png", alt: "Construction site", hint: "construction site" },
+    { src: "https://placehold.co/800x600.png", alt: "Facility management", hint: "modern building" },
+    { src: "https://placehold.co/800x600.png", alt: "Renovation project", hint: "interior renovation" },
+    { src: "https://placehold.co/800x600.png", alt: "Skilled workers", hint: "factory workers" },
+    { src: "https://placehold.co/800x600.png", alt: "Business collaboration", hint: "business meeting" },
+    { src: "https://placehold.co/800x600.png", alt: "Construction site 2", hint: "construction worker" },
+    { src: "https://placehold.co/800x600.png", alt: "Modern building exterior", hint: "office building" },
   ];
 
   const testimonials = [
@@ -179,32 +181,28 @@ export default function Home() {
         </motion.section>
 
         {/* Gallery Section */}
-        <motion.section id="gallery" className="py-24 px-4 container" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+        <motion.section id="gallery" className="py-24" variants={sectionVariants} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
           <SectionTitle>Our Gallery</SectionTitle>
-          <Carousel opts={{ loop: true, align: "start" }} className="w-full">
-            <CarouselContent>
-              {galleryImages.map((image, i) => (
-                <CarouselItem key={i} className="md:basis-1/2 lg:basis-1/3">
-                  <motion.div variants={itemVariants} className="p-1">
+          <div className="marquee-container">
+            <div className="marquee">
+              {[...galleryImages, ...galleryImages].map((image, i) => (
+                  <div key={i} className="marquee-item p-2">
                     <Card className="overflow-hidden card-glow bg-card/50 backdrop-blur-sm">
                       <CardContent className="p-0">
                         <Image
                           src={image.src}
                           alt={image.alt}
-                          width={800}
-                          height={600}
+                          width={400}
+                          height={300}
                           data-ai-hint={image.hint}
                           className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-300 hover:scale-105"
                         />
                       </CardContent>
                     </Card>
-                  </motion.div>
-                </CarouselItem>
+                  </div>
               ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
+            </div>
+          </div>
         </motion.section>
         
         {/* Testimonials Section */}
