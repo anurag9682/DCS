@@ -9,7 +9,7 @@ export function Footer() {
           <Logo className="h-12 w-auto" />
         </div>
         <p className="text-foreground/90">Copyright &copy; {currentYear} DCS - DEE CONTROL SERVICES. All Rights Reserved.</p>
-        <p className="text-sm mt-2 text-foreground/70">
+        <p className="text-sm mt-2 text-muted-foreground">
           Designed & Developed with Excellence
         </p>
       </div>
